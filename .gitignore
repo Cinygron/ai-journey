@@ -1,0 +1,31 @@
+# DSH 临时文件
+.tmp/
+.tools/
+
+# Python
+__pycache__/
+*.py[cod]
+*.egg-info/
+.venv/
+venv/
+env/
+.ipynb_checkpoints/
+
+# 编辑器 / 系统
+.vscode/
+.idea/
+Thumbs.db
+.DS_Store
+
+# 模型、数据与训练输出（不要提交大文件）
+*.pt
+*.pth
+*.safetensors
+*.ckpt
+*.bin
+data/
+datasets/
+outputs/
+checkpoints/
+wandb/
+runs/
