@@ -1,6 +1,6 @@
-text = "the cat the dog"
-words = text.split()
-freq = {}
-for w in words:
-    freq[w] = freq.get(w, 0) + 1
+text="the cat the dog"
+n=text.split()
+freq={}
+for i in n:
+        freq[i]=freq.get(i,0)+1
 print(freq)

@@ -1,7 +1,8 @@
-list=[1,2,3]
-j=0
-for n in range(len(list)-1,-1,-1):
-   if j>=n:
-      break
-   list[j],list[n]=list[n],list[j] 
-   j+=1
+nums=[1,2,3]
+n=0
+for i in range(len(nums)-1,0,-1):
+    if n>=i:
+        break
+    nums[n],nums[i]=nums[i],nums[n]
+    n+=1
+print(nums)
