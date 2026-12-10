@@ -110,3 +110,33 @@ Vue 为什么不直接改 DOM？
 **延伸阅读**
 
 关键词：Virtual DOM、diff 算法、Vue 响应式（Proxy）、React。
+
+---
+
+## 2026-12-10 · JSON、JSONL 与「配置 + 数据」结构
+
+**今日新知识**
+
+1. **JSON**：跨语言的文本数据格式，Python 用 `json.dump/load`（文件）和 `dumps/loads`（字符串）；
+2. **JSONL**：一行一个 JSON，适合大数据集，可逐行流式读取；
+3. `ensure_ascii=False` 让中文不转义，`indent=2` 让文件可读；
+4. `Path(__file__).parent` 锚定脚本目录，脚本放哪都能跑。
+
+**老知识扩展**
+
+- `dict` ↔ JSON object，`list` ↔ JSON array——昨天的容器知识在这里派上用场；
+- 12/08 的「读 → 处理 → 写」今天升级成「读配置 + 读数据 → 处理 → 写结果」；
+- `try/except` 从「文件不存在」扩展到「JSON 解析失败」（`json.JSONDecodeError`）。
+
+**一个「为什么」**
+
+为什么数据集用 JSONL 而不是一个大 JSON？
+因为大 JSON 必须整体解析，几十 GB 会撑爆内存；JSONL 可以一行一行读、一行一行处理，天然支持流式和断点续传（这也是微调数据集的标准格式）。
+
+**思考题**
+
+如果 `config.json` 里多写了一个逗号，`json.load` 会抛什么异常？应该怎么优雅处理，让程序给出「配置文件格式错误」而不是一堆红色报错？
+
+**延伸阅读**
+
+关键词：`json.JSONDecodeError`、YAML / TOML、Alpaca / ShareGPT 数据格式、流式读取。
