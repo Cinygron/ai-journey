@@ -140,3 +140,33 @@ Vue 为什么不直接改 DOM？
 **延伸阅读**
 
 关键词：`json.JSONDecodeError`、YAML / TOML、Alpaca / ShareGPT 数据格式、流式读取。
+
+---
+
+## 2026-12-15 · 字典聚合、生成器与「函数调用」
+
+**今日新知识**
+
+1. `max(freq.values())` 直接取「最大次数」；
+2. `sorted(ch for ch, c in freq.items() if c == best)`：生成器表达式 + 过滤 + 排序；
+3. 函数定义后必须**调用**才执行，调用要顶格写在函数外；
+4. `freq[ch]` 是按键取值，`freq(ch)` 是函数调用语法——字典不是函数。
+
+**老知识扩展**
+
+- `dict` 计数 → `max` → 过滤 → 排序，是「统计类题」的固定四步；
+- 前 k 高频：`sorted(freq.items(), key=lambda x: (-x[1], x[0]))[:k]`；
+- `enumerate` + `setdefault` 可以建「值 → 下标列表」的索引。
+
+**一个「为什么」**
+
+为什么函数定义了不调用就没输出？
+`def` 只是把函数对象存进名字里，函数体要等 `函数名()` 才执行。Python 从上到下读文件，读到 `def` 不进去；读到调用才跳进去。
+
+**思考题**
+
+`max(freq.values())` 只给最大次数，怎么同时拿到「所有并列最大的字母」，并按字母序输出？
+
+**延伸阅读**
+
+关键词：生成器表达式、`heapq.nlargest`、`collections.Counter.most_common`。
