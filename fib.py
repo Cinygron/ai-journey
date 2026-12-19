@@ -12,7 +12,6 @@ def print_numbers(n):
         return print_numbers(n-1)+print_numbers(n-2)
 #3.记忆化写法
 memo = {}
-
 def fib_memo(n):
     if n < 2:
         return n
@@ -20,6 +19,18 @@ def fib_memo(n):
         return memo[n]
     memo[n] = fib_memo(n - 1) + fib_memo(n - 2)
     return memo[n]
+
+def c_to_f(c):
+    return c * 9 / 5 + 32
+
+def f_to_c(f):
+    return (f - 32) * 5 / 9
+
+c = float(input("摄氏温度："))
+print(f"{c:.1f}C = {c_to_f(c):.2f}F")
+
+f = float(input("华氏温度："))
+print(f"{f:.1f}F = {f_to_c(f):.2f}C")
 print(" ".join(str(print_numbers(i)) for i in range(20)))
 print(" ".join(str(fib_memo(i)) for i in range(20)))
 
