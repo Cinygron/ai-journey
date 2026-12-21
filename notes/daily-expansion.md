@@ -230,3 +230,33 @@ Vue 为什么不直接改 DOM？
 **延伸阅读**
 
 关键词：Unix 时间戳、`strptime` / `strftime` 格式符、`timedelta`、时区 aware/naive。
+
+---
+
+## 2026-12-21 · 类 + 字典 + 文件：通讯录 v1
+
+**今日新知识**
+
+1. 把「姓名 → 电话」存进 `self.contacts` 字典，类的属性可以是任意容器；
+2. `__init__` 里调用 `self.load()`：创建对象时自动恢复上次的数据；
+3. 交互菜单：`while True` + `input` + `if/elif`，`q` 时先 `save()` 再 `break`；
+4. `find` 用 `dict.get`，`delete` 用 `del` + 返回值表示成败。
+
+**老知识扩展**
+
+- W2 的文件读写、W3 的字典、W4 的类，今天第一次合成一个程序；
+- `try/except FileNotFoundError` 让第一次运行（还没文件）不崩溃；
+- 自己动手后才知道：方法写了还要在菜单里接上才会被调用。
+
+**一个「为什么」**
+
+为什么 `q` 时先 `save()` 再 `break`？
+`break` 只是退出循环，不会自动保存；程序结束后内存里的字典就没了，必须自己写到文件。
+
+**思考题**
+
+如果姓名里带逗号（比如「张,三」），现在的 `line.split(",")` 还能正确读回来吗？换 JSON 能解决吗？
+
+**延伸阅读**
+
+关键词：`Path(__file__).parent`、`json.dump/load`、`with open`、`while True` 菜单循环。
